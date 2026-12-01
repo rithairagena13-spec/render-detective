@@ -12,8 +12,8 @@ export default function App() {
 
   return (
     <main
-      className={`min-h-screen px-5 py-10 transition-colors ${
-        darkTheme ? "bg-slate-900" : "bg-slate-50"
+      className={`min-h-screen px-5 py-10 transition-colors duration-300 ${
+        darkTheme ? "bg-[#111827]" : "bg-[#F4F6F8]"
       }`}
     >
       <RenderLogger name="App" />
@@ -26,35 +26,37 @@ export default function App() {
           }
         />
 
-        <div className="space-y-8">
+        <div className="space-y-7">
           <SectionCard
-            title="1. Parent and Child Rendering"
-            description="Observe how a parent's state update causes its child to render again."
+            title="Parent and Child Rendering"
+            description="Observe how a parent's state update affects its child components."
           >
             <RenderCounter />
           </SectionCard>
 
           <SectionCard
-            title="2. State Preservation and Resetting"
-            description="Discover how React uses component position and keys to preserve or reset state."
+            title="State Preservation and Resetting"
+            description="Understand how component position and keys determine whether React preserves or resets state."
           >
             <StatePreservation />
           </SectionCard>
 
           <SectionCard
-            title="3. Contact Directory"
-            description="Search contacts, manage favorites, and observe memoization."
+            title="Contact Directory"
+            description="Manage contacts, search records, filter favorites, and explore memoization."
           >
             <ContactDirectory />
           </SectionCard>
         </div>
 
         <footer
-          className={`mt-10 text-center text-sm ${
-            darkTheme ? "text-slate-400" : "text-slate-500"
+          className={`mt-10 border-t pt-6 text-center text-sm ${
+            darkTheme
+              ? "border-slate-700 text-slate-400"
+              : "border-slate-200 text-slate-500"
           }`}
         >
-          Built with React · useState · useMemo · useCallback · memo
+          Render Detective · Built with React
         </footer>
       </div>
     </main>
