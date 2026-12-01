@@ -49,7 +49,7 @@ export default function App() {
             description="Manage contacts, search records, filter favorites, and explore memoization."
             darkTheme={darkTheme}
           >
-            <ContactDirectory />
+            <ContactDirectory darkTheme={darkTheme} />
           </SectionCard>
         </div>
 
