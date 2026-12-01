@@ -1,9 +1,8 @@
-
 import { useCallback, useMemo, useState } from "react";
 import contactsData from "../data/contacts";
 import ContactList from "./ContactList";
 
-export default function ContactDirectory() {
+export default function ContactDirectory({ darkTheme = false }) {
   const [contacts, setContacts] = useState(contactsData);
   const [searchTerm, setSearchTerm] = useState("");
   const [showFavorites, setShowFavorites] = useState(false);
@@ -27,8 +26,7 @@ export default function ContactDirectory() {
         contact.email.toLowerCase().includes(search) ||
         contact.role.toLowerCase().includes(search);
 
-      const matchesFavorites =
-        !showFavorites || contact.favorite;
+      const matchesFavorites = !showFavorites || contact.favorite;
 
       return matchesSearch && matchesFavorites;
     });
@@ -38,6 +36,15 @@ export default function ContactDirectory() {
     (contact) => contact.favorite
   ).length;
 
+  const buttonStyle = (active) =>
+    `rounded-lg px-4 py-3 text-sm font-medium transition ${
+      active
+        ? "bg-slate-800 text-white"
+        : darkTheme
+          ? "bg-slate-700 text-slate-200 hover:bg-slate-600"
+          : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+    }`;
+
   return (
     <div>
       <div className="mb-6 flex flex-wrap gap-3">
@@ -46,33 +53,33 @@ export default function ContactDirectory() {
           value={searchTerm}
           onChange={(event) => setSearchTerm(event.target.value)}
           placeholder="Search by name, email, or role..."
-          className="min-w-0 flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-900 outline-none focus:border-emerald-600"
+          className={`min-w-0 flex-1 rounded-xl border px-4 py-3 text-sm outline-none focus:border-blue-500 ${
+            darkTheme
+              ? "border-slate-600 bg-slate-700 text-white placeholder:text-slate-400"
+              : "border-slate-300 bg-white text-slate-900"
+          }`}
         />
 
         <button
           onClick={() => setShowFavorites(false)}
-          className={`rounded-lg px-4 py-3 text-sm font-medium ${
-            !showFavorites
-              ? "bg-emerald-700 text-white"
-              : "bg-slate-100 text-slate-700"
-          }`}
+          className={buttonStyle(!showFavorites)}
         >
           All contacts
         </button>
 
         <button
           onClick={() => setShowFavorites(true)}
-          className={`rounded-lg px-4 py-3 text-sm font-medium ${
-            showFavorites
-              ? "bg-emerald-700 text-white"
-              : "bg-slate-100 text-slate-700"
-          }`}
+          className={buttonStyle(showFavorites)}
         >
           ★ Favorites
         </button>
       </div>
 
-      <div className="mb-4 flex flex-wrap justify-between gap-2 text-sm text-slate-500">
+      <div
+        className={`mb-4 flex flex-wrap justify-between gap-2 text-sm ${
+          darkTheme ? "text-slate-400" : "text-slate-500"
+        }`}
+      >
         <span>
           Showing {filteredContacts.length} of {contacts.length} contacts
         </span>
