@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import Header from "./components/Header";
 import SectionCard from "./components/SectionCard";
@@ -9,6 +8,10 @@ import RenderLogger from "./components/RenderLogger";
 
 export default function App() {
   const [darkTheme, setDarkTheme] = useState(false);
+
+  const handleToggleTheme = () => {
+    setDarkTheme((previous) => !previous);
+  };
 
   return (
     <main
@@ -21,15 +24,14 @@ export default function App() {
       <div className="mx-auto max-w-6xl">
         <Header
           darkTheme={darkTheme}
-          onToggleTheme={() =>
-            setDarkTheme((previous) => !previous)
-          }
+          onToggleTheme={handleToggleTheme}
         />
 
         <div className="space-y-7">
           <SectionCard
             title="Parent and Child Rendering"
             description="Observe how a parent's state update affects its child components."
+            darkTheme={darkTheme}
           >
             <RenderCounter />
           </SectionCard>
@@ -37,6 +39,7 @@ export default function App() {
           <SectionCard
             title="State Preservation and Resetting"
             description="Understand how component position and keys determine whether React preserves or resets state."
+            darkTheme={darkTheme}
           >
             <StatePreservation />
           </SectionCard>
@@ -44,6 +47,7 @@ export default function App() {
           <SectionCard
             title="Contact Directory"
             description="Manage contacts, search records, filter favorites, and explore memoization."
+            darkTheme={darkTheme}
           >
             <ContactDirectory />
           </SectionCard>
