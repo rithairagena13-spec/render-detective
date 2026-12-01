@@ -83,13 +83,13 @@ export default function ContactDirectory({ darkTheme = false }) {
         <span>
           Showing {filteredContacts.length} of {contacts.length} contacts
         </span>
-
         <span>{favoriteCount} favorites</span>
       </div>
 
       <ContactList
         contacts={filteredContacts}
         onToggleFavorite={toggleFavorite}
+        darkTheme={darkTheme}
       />
     </div>
   );
